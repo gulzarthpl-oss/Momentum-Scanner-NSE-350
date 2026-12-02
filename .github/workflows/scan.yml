@@ -1,0 +1,27 @@
+name: Daily Momentum Scan
+
+on:
+  schedule:
+    - cron: "0 11 * * 1-5"   # सोम-शुक्र, 11:00 UTC = शाम 4:30 बजे IST
+  workflow_dispatch: {}       # हाथ से भी चला सकते हैं (Actions टैब में "Run workflow")
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas numpy
+      - run: python scanner.py
+      - name: Commit data
+        run: |
+          git config user.name "scanner-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/data.json
+          git diff --staged --quiet || git commit -m "Update data"
+          git push
