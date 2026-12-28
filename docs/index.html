@@ -52,7 +52,7 @@ td:last-child{white-space:normal;min-width:200px;font-size:13px;color:var(--mute
 </table></div>
 </main>
 <script>
-const COLS=[["rank","रैंक"],["stock","स्टॉक"],["price","भाव"],["chg","दिन %"],["r6","6M %"],["r12","12M %"],["vol","Vol %"],["nms","NMS"],["action","स्थिति"],["note","टिप्पणी"]];
+const COLS=[["rank","रैंक"],["stock","स्टॉक"],["price","भाव"],["chg","दिन %"],["r3","3M %"],["r6","6M %"],["r12","12M %"],["vol","Vol %"],["nms","NMS"],["aboveEma2","50 EMA ऊपर"],["stDaily","ST Daily"],["turnover","Turnover ₹Cr"],["action","स्थिति"],["note","टिप्पणी"]];
 let D=null,flt="ALL",sk="rank",sd=1;
 const $=id=>document.getElementById(id);
 const cls=v=>v>0?"up":v<0?"dn":"";
@@ -66,7 +66,7 @@ function draw(){
   const q=$("q").value.trim().toUpperCase();
   let r=D.rows.filter(x=>(flt==="ALL"||x.action===flt)&&(!q||x.stock.includes(q)));
   r.sort((a,b)=>{const x=a[sk],y=b[sk];return (typeof x==="string"?x.localeCompare(y):x-y)*sd});
-  $("tb").innerHTML=r.map(x=>`<tr class="${x.action}"><td>${x.rank}</td><td><b>${x.stock}</b></td><td>${x.price.toLocaleString("en-IN")}</td><td class="${cls(x.chg)}">${x.chg}</td><td class="${cls(x.r6)}">${x.r6}</td><td class="${cls(x.r12)}">${x.r12}</td><td>${x.vol}</td><td>${x.nms}</td><td>${x.action}</td><td>${x.note}</td></tr>`).join("")||`<tr><td colspan="10">कोई स्टॉक नहीं मिला</td></tr>`;
+  $("tb").innerHTML=r.map(x=>`<tr class="${x.action}"><td>${x.rank}</td><td><b>${x.stock}</b></td><td>${x.price.toLocaleString("en-IN")}</td><td class="${cls(x.chg)}">${x.chg}</td><td class="${cls(x.r3)}">${x.r3??"-"}</td><td class="${cls(x.r6)}">${x.r6}</td><td class="${cls(x.r12)}">${x.r12}</td><td>${x.vol}</td><td>${x.nms}</td><td>${x.aboveEma2?"Yes":"No"}</td><td class="${x.stDaily==="Positive"?"up":"dn"}">${x.stDaily??"-"}</td><td>${x.turnover??"-"}</td><td>${x.action}</td><td>${x.note}</td></tr>`).join("")||`<tr><td colspan="14">कोई स्टॉक नहीं मिला</td></tr>`;
 }
 function dipText(d){
   if(d.state==="NONE")return "लागू नहीं";
