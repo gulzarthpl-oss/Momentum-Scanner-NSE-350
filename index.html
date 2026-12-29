@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14213d">
+<title>Momentum Scanner NSE</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14213d;--mute:#667085;--line:#e4e7ec;--buy:#d9f2d9;--watch:#e6eefc;--exit:#f8d7da;--rank:#fff4c2;--ok:#fff;--avoid:#eceff3;--up:#157a3d;--dn:#b42318}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1624;--card:#172033;--ink:#e8ecf4;--mute:#98a2b3;--line:#2a3550;--buy:#18402a;--watch:#1d2d4d;--exit:#4a1f25;--rank:#4a4119;--ok:#172033;--avoid:#222b3d;--up:#4ade80;--dn:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans Devanagari",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:6px 0 2px}
+.sub{color:var(--mute);font-size:13px;margin-bottom:10px}
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+.mk div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.mk b{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.mk span{font-size:17px;font-weight:600}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+input,button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px}
+input{flex:1;min-width:140px}
+button.on{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:2px solid #3b82f6}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px}textarea{width:100%;font:inherit;background:var(--card);color:var(--ink)}tr.HOLD{background:var(--rank)}tr.SELL{background:var(--exit)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--card);cursor:pointer;font-weight:600;font-size:13px}
+th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3),th:last-child,td:last-child{text-align:left}
+tr.BUY{background:var(--buy)}tr.WATCH{background:var(--watch)}tr.EXIT{background:var(--exit)}tr.EXIT-RANK{background:var(--rank)}tr.AVOID{background:var(--avoid)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+td:last-child{white-space:normal;min-width:200px;font-size:13px;color:var(--mute)}
+.warn{background:var(--exit);border-radius:8px;padding:8px 10px;margin-bottom:8px;display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Momentum Scanner NSE</h1>
+<div class="sub" id="upd">लोड हो रहा है…</div>
+<div class="warn" id="warn"></div>
+<div class="mk" id="mk"></div>
+<details class="box"><summary>मेरी होल्डिंग्स (सिर्फ़ इसी ब्राउज़र में सेव)</summary>
+<textarea id="ho" rows="3" placeholder="जैसे: RELIANCE, TCS"></textarea><br><button id="save">सेव करें</button></details>
+<div class="box" id="pf"></div>
+<div class="bar" id="bar">
+  <input id="q" type="search" placeholder="स्टॉक खोजें">
+  <button data-f="ALL" class="on">सभी</button>
+  <button data-f="BUY">BUY</button>
+  <button data-f="WATCH">WATCH</button>
+  <button data-f="HOLD">HOLD</button>
+  <button data-f="SELL">SELL</button>
+  <button data-f="EXIT">EXIT</button>
+  <button data-f="EXIT-RANK">रैंक से बाहर</button>
+</div>
+<div class="wrap"><table>
+<thead><tr id="hd"></tr></thead><tbody id="tb"></tbody>
+</table></div>
+</main>
+<script>
+const COLS=[["rank","रैंक"],["stock","स्टॉक"],["sector","Sector"],["cap","Type"],["mcap","Market Cap ₹Cr"],["price","भाव"],["chg","दिन %"],["r3","3M %"],["r6","6M %"],["r12","12M %"],["vol","Vol %"],["nms","NMS"],["aboveEma2","50 EMA ऊपर"],["stDaily","ST Daily"],["turnover","Turnover ₹Cr"],["action","स्थिति"],["note","टिप्पणी"]];
+let D=null,flt="ALL",sk="rank",sd=1;
+const $=id=>document.getElementById(id);
+const cls=v=>v>0?"up":v<0?"dn":"";
+function mk(l,v){return `<div><b>${l}</b><span>${v}</span></div>`}
+function head(){
+  $("hd").innerHTML=COLS.map(([k,l])=>`<th data-k="${k}">${l}${sk===k?(sd>0?" ▲":" ▼"):""}</th>`).join("");
+  document.querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k==="note")return;sd=sk===k?-sd:1;sk=k;draw()});
+}
+function draw(){
+  head();
+  const q=$("q").value.trim().toUpperCase();
+  let r=D.rows.filter(x=>(flt==="ALL"||x.action===flt)&&(!q||x.stock.includes(q)));
+  r.sort((a,b)=>{const x=a[sk],y=b[sk];return (typeof x==="string"?x.localeCompare(y):x-y)*sd});
+  $("tb").innerHTML=r.map(x=>`<tr class="${x.action}"><td>${x.rank}</td><td><b>${x.stock}</b></td><td>${esc(x.sector||"-")}</td><td>${x.cap||"-"}</td><td class="${x.mcap&&x.mcap<15000?"dn":""}">${x.mcap?.toLocaleString("en-IN")??"-"}</td><td>${x.price.toLocaleString("en-IN")}</td><td class="${cls(x.chg)}">${x.chg}</td><td class="${cls(x.r3)}">${x.r3??"-"}</td><td class="${cls(x.r6)}">${x.r6}</td><td class="${cls(x.r12)}">${x.r12}</td><td>${x.vol}</td><td>${x.nms}</td><td>${x.aboveEma2?"Yes":"No"}</td><td class="${x.stDaily==="Positive"?"up":"dn"}">${x.stDaily??"-"}</td><td>${x.turnover??"-"}</td><td>${x.action}</td><td>${x.note}</td></tr>`).join("")||`<tr><td colspan="17">कोई स्टॉक नहीं मिला</td></tr>`;
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+function getH(){try{return localStorage.getItem("holdings")||""}catch(e){return ""}}
+// Apps Script वाले HOLD / SELL / BUY नियम
+function apply(){
+  const c=D.cfg,m=D.market;
+  const own=[...new Set($("ho").value.toUpperCase().split(/[\s,]+/).map(s=>s.replace(/\.NS$/,"")).filter(Boolean))];
+  D.rows.forEach(x=>{x.action=x.base;x.note=x.baseNote});
+  if(!own.length){$("pf").textContent="HOLD / SELL देखने के लिए ऊपर होल्डिंग्स भरें।";return}
+  const by=Object.fromEntries(D.rows.map(x=>[x.stock,x]));
+  const held=own.map(s=>by[s]).filter(Boolean),check=own.filter(s=>!by[s]);
+  held.forEach(x=>{
+    const low=x.rank>c.HOLD_UPTO;
+    const why=m.stBear?"मार्केट फ़िल्टर बेयर":!x.aboveEma?"100 EMA के नीचे क्लोज":low&&m.rebalance?"रैंक "+c.HOLD_UPTO+" से नीचे (रिबैलेंस)":"";
+    x.action=why?"SELL":"HOLD";x.note=why||(low?"मंथली रिबैलेंस पर बिकेगा":"");
+  });
+  const hold=held.filter(x=>x.action==="HOLD"),sell=held.filter(x=>x.action==="SELL");
+  const cap=m.dip.active?Math.max(1,Math.round(c.MAX_POSITIONS*c.DIP_PCT/100)):c.MAX_POSITIONS;
+  let slots=m.buyWindow?Math.max(0,cap-hold.length-check.length):0;
+  const buy=[];
+  D.rows.forEach(x=>{
+    if(own.includes(x.stock)||x.base!=="BUY")return;
+    if(slots>0){buy.push(x);slots--}else{x.action="WATCH";x.note="ख़ाली जगह नहीं"}
+  });
+  const next=hold.concat(buy);
+  const share=k=>{const n={};next.forEach(x=>{const v=x[k]||"नहीं लिखा";n[v]=(n[v]||0)+1});
+    return Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([v,q])=>esc(v)+" "+(q*100/next.length).toFixed(1)+"%").join(" · ")||"-"};
+  const avg=held.length?(held.reduce((a,x)=>a+x.chg,0)/held.length).toFixed(2)+"%":"-";
+  const names=a=>a.map(x=>x.stock).join(", ")||"कोई नहीं";
+  $("pf").innerHTML=`<b>BUY ${buy.length}:</b> ${names(buy)}<br><b>HOLD ${hold.length}:</b> ${names(hold)}<br><b>SELL ${sell.length}:</b> ${names(sell)}<br>औसत बदलाव: ${avg} · ST नेगेटिव (HOLD): ${hold.filter(x=>x.stDaily==="Negative").length}${check.length?"<br><b>डेटा नहीं, हाथ से जाँचें:</b> "+esc(check.join(", ")):""}<br><b>सेक्टर (सिग्नल के बाद):</b> ${share("sector")}<br><b>मार्केट कैप:</b> ${share("cap")}`;
+}
+function dipText(d){
+  if(d.state==="NONE")return "लागू नहीं";
+  if(d.state==="ARMED")return "400 EMA छुआ, क्रॉसओवर का इंतज़ार";
+  return "सिग्नल "+d.signalDate+(d.fresh?" (ताज़ा)":"");
+}
+fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
+  D=d;const m=d.market;
+  if(!d.cfg){$("upd").textContent="पुराना data.json है। Actions में Run workflow चलाएँ।";D=null;return}
+  d.rows.forEach(x=>{x.base=x.action;x.baseNote=x.note});
+  $("ho").value=getH();apply();
+  $("upd").textContent="अपडेट: "+d.updated+" · "+d.counts.scanned+"/"+d.counts.total+" स्टॉक स्कैन";
+  $("mk").innerHTML=
+    mk("NIFTY 500 Supertrend (साप्ताहिक)",m.supertrend==="BULL"?"BULL ✅":"BEAR ❌")+
+    mk("Dip-BUY नियम",dipText(m.dip))+
+    mk("मंथली रिबैलेंस",m.rebalance?"आज है":"नहीं")+
+    mk("BUY विंडो",m.buyWindow?"खुली":"बंद")+
+    mk("100 EMA से ऊपर",m.pctAboveEma+"%")+
+    mk("NIFTY 500 क्लोज",m.indexClose.toLocaleString("en-IN"))+
+    d.ma.map(a=>mk(a.n+" DMA",(a.pct>=0?"ऊपर +":"नीचे ")+a.pct+"%")).join("");
+  const miss=d.counts.noData.concat(d.counts.shortHistory);
+  if(miss.length){$("warn").style.display="block";$("warn").textContent="इनका पूरा डेटा नहीं मिला ("+miss.length+"): "+miss.join(", ")}
+  draw();
+}).catch(()=>{$("upd").textContent="data.json नहीं मिली। Actions में एक बार Run workflow चलाएँ।"});
+$("save").onclick=()=>{try{localStorage.setItem("holdings",$("ho").value)}catch(e){}if(D){apply();draw()}};
+$("q").oninput=()=>D&&draw();
+$("bar").querySelectorAll("button").forEach(b=>b.onclick=()=>{flt=b.dataset.f;$("bar").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));D&&draw()});
+</script>
+</body>
+</html>
