@@ -1,0 +1,351 @@
+Stocks,Sector,Marker cap
+ABB,Capital Goods,LargeCap
+ADANIENSOL,Power,LargeCap
+ADANIENT,Metals & Mining,LargeCap
+ADANIGREEN,Power,LargeCap
+ADANIPORTS,Services,LargeCap
+ADANIPOWER,Power,LargeCap
+AMBUJACEM,Construction Materials,LargeCap
+APOLLOHOSP,Healthcare,LargeCap
+ASIANPAINT,Consumer Durables,LargeCap
+DMART,Consumer Services,LargeCap
+AXISBANK,Financial Services,LargeCap
+BSE,Financial Services,LargeCap
+BAJAJ-AUTO,Automobile and Auto Components,LargeCap
+BAJFINANCE,Financial Services,LargeCap
+BAJAJFINSV,Financial Services,LargeCap
+BAJAJHLDNG,Financial Services,LargeCap
+BANKBARODA,Financial Services,LargeCap
+BEL,Capital Goods,LargeCap
+BPCL,Oil Gas & Consumable Fuels,LargeCap
+BHARTIARTL,Telecommunication,LargeCap
+BOSCHLTD,Automobile and Auto Components,LargeCap
+BRITANNIA,Fast Moving Consumer Goods,LargeCap
+CGPOWER,Capital Goods,LargeCap
+CANBK,Financial Services,LargeCap
+CHOLAFIN,Financial Services,LargeCap
+CIPLA,Healthcare,LargeCap
+COALINDIA,Oil Gas & Consumable Fuels,LargeCap
+CUMMINSIND,Capital Goods,LargeCap
+DLF,Realty,LargeCap
+DIVISLAB,Healthcare,LargeCap
+DRREDDY,Healthcare,LargeCap
+EICHERMOT,Automobile and Auto Components,LargeCap
+ETERNAL,Consumer Services,LargeCap
+GAIL,Oil Gas & Consumable Fuels,LargeCap
+GODREJCP,Fast Moving Consumer Goods,LargeCap
+GRASIM,Construction Materials,LargeCap
+HCLTECH,Information Technology,LargeCap
+HDFCAMC,Financial Services,LargeCap
+HDFCBANK,Financial Services,LargeCap
+HDFCLIFE,Financial Services,LargeCap
+HINDALCO,Metals & Mining,LargeCap
+HAL,Capital Goods,LargeCap
+HINDUNILVR,Fast Moving Consumer Goods,LargeCap
+HINDZINC,Metals & Mining,LargeCap
+POWERINDIA,Capital Goods,LargeCap
+HYUNDAI,Automobile and Auto Components,LargeCap
+ICICIBANK,Financial Services,LargeCap
+ITC,Fast Moving Consumer Goods,LargeCap
+IOC,Oil Gas & Consumable Fuels,LargeCap
+IRFC,Financial Services,LargeCap
+INFY,Information Technology,LargeCap
+INDIGO,Services,LargeCap
+JSWSTEEL,Metals & Mining,LargeCap
+JINDALSTEL,Metals & Mining,LargeCap
+JIOFIN,Financial Services,LargeCap
+KOTAKBANK,Financial Services,LargeCap
+LTM,Information Technology,LargeCap
+LT,Construction,LargeCap
+M&M,Automobile and Auto Components,LargeCap
+MARUTI,Automobile and Auto Components,LargeCap
+MAXHEALTH,Healthcare,LargeCap
+MAZDOCK,Capital Goods,LargeCap
+MUTHOOTFIN,Financial Services,LargeCap
+NTPC,Power,LargeCap
+NESTLEIND,Fast Moving Consumer Goods,LargeCap
+ONGC,Oil Gas & Consumable Fuels,LargeCap
+PIDILITIND,Chemicals,LargeCap
+POLYCAB,Capital Goods,LargeCap
+PFC,Financial Services,LargeCap
+POWERGRID,Power,LargeCap
+PNB,Financial Services,LargeCap
+RELIANCE,Oil Gas & Consumable Fuels,LargeCap
+SBILIFE,Financial Services,LargeCap
+MOTHERSON,Automobile and Auto Components,LargeCap
+SHRIRAMFIN,Financial Services,LargeCap
+ENRIN,Capital Goods,LargeCap
+SIEMENS,Capital Goods,LargeCap
+SOLARINDS,Chemicals,LargeCap
+SBIN,Financial Services,LargeCap
+SUNPHARMA,Healthcare,LargeCap
+TVSMOTOR,Automobile and Auto Components,LargeCap
+TATACAP,Financial Services,LargeCap
+TCS,Information Technology,LargeCap
+TATACONSUM,Fast Moving Consumer Goods,LargeCap
+TMCV,Capital Goods,LargeCap
+TMPV,Automobile and Auto Components,LargeCap
+TATAPOWER,Power,LargeCap
+TATASTEEL,Metals & Mining,LargeCap
+TECHM,Information Technology,LargeCap
+TITAN,Consumer Durables,LargeCap
+TORNTPHARM,Healthcare,LargeCap
+TRENT,Consumer Services,LargeCap
+ULTRACEMCO,Construction Materials,LargeCap
+UNIONBANK,Financial Services,LargeCap
+VBL,Fast Moving Consumer Goods,LargeCap
+VAML,Metals & Mining,LargeCap
+VEDL,Metals & Mining,LargeCap
+IDEA,Telecommunication,LargeCap
+WIPRO,Information Technology,LargeCap
+ZYDUSLIFE,Healthcare,LargeCap
+360ONE,Financial Services,Midcap
+AIAENG,Capital Goods,Midcap
+APLAPOLLO,Capital Goods,Midcap
+AUBANK,Financial Services,Midcap
+ABBOTINDIA,Healthcare,Midcap
+ATGL,Oil Gas & Consumable Fuels,Midcap
+ABCAPITAL,Financial Services,Midcap
+AJANTPHARM,Healthcare,Midcap
+ALKEM,Healthcare,Midcap
+ANTHEM,Healthcare,Midcap
+APARINDS,Capital Goods,Midcap
+ASHOKLEY,Capital Goods,Midcap
+ASTERDM,Healthcare,Midcap
+ASTRAL,Capital Goods,Midcap
+AUROPHARMA,Healthcare,Midcap
+AIIL,Financial Services,Midcap
+BAJAJHFL,Financial Services,Midcap
+BALKRISIND,Automobile and Auto Components,Midcap
+BANKINDIA,Financial Services,Midcap
+MAHABANK,Financial Services,Midcap
+BERGEPAINT,Consumer Durables,Midcap
+BDL,Capital Goods,Midcap
+BHARATFORG,Automobile and Auto Components,Midcap
+BHEL,Capital Goods,Midcap
+BHARTIHEXA,Telecommunication,Midcap
+GROWW,Financial Services,Midcap
+BIOCON,Healthcare,Midcap
+BLUESTARCO,Consumer Durables,Midcap
+CRISIL,Financial Services,Midcap
+COCHINSHIP,Capital Goods,Midcap
+COFORGE,Information Technology,Midcap
+COLPAL,Fast Moving Consumer Goods,Midcap
+CONCOR,Services,Midcap
+COROMANDEL,Chemicals,Midcap
+DABUR,Fast Moving Consumer Goods,Midcap
+DALBHARAT,Construction Materials,Midcap
+DIXON,Consumer Durables,Midcap
+EMBASSY,Realty,Midcap
+ENDURANCE,Automobile and Auto Components,Midcap
+ESCORTS,Capital Goods,Midcap
+EXIDEIND,Automobile and Auto Components,Midcap
+NYKAA,Consumer Services,Midcap
+FEDERALBNK,Financial Services,Midcap
+FACT,Chemicals,Midcap
+FORTIS,Healthcare,Midcap
+GVT&D,Capital Goods,Midcap
+GMRAIRPORT,Services,Midcap
+GICRE,Financial Services,Midcap
+GLAXO,Healthcare,Midcap
+GLENMARK,Healthcare,Midcap
+MEDANTA,Healthcare,Midcap
+GODFRYPHLP,Fast Moving Consumer Goods,Midcap
+GODREJIND,Diversified,Midcap
+GODREJPROP,Realty,Midcap
+FLUOROCHEM,Chemicals,Midcap
+HDBFS,Financial Services,Midcap
+HAVELLS,Consumer Durables,Midcap
+HEROMOTOCO,Automobile and Auto Components,Midcap
+HEXT,Information Technology,Midcap
+HINDCOPPER,Metals & Mining,Midcap
+HINDPETRO,Oil Gas & Consumable Fuels,Midcap
+HUDCO,Financial Services,Midcap
+ICICILIFE,Financial Services,Midcap
+ICICIGI,Financial Services,Midcap
+ICICIAMC,Financial Services,Midcap
+IDFCFIRSTB,Financial Services,Midcap
+ITCHOTELS,Consumer Services,Midcap
+INDIANB,Financial Services,Midcap
+INDHOTEL,Consumer Services,Midcap
+IOB,Financial Services,Midcap
+IRCTC,Consumer Services,Midcap
+IREDA,Financial Services,Midcap
+INDUSTOWER,Telecommunication,Midcap
+INDUSINDBK,Financial Services,Midcap
+NAUKRI,Consumer Services,Midcap
+IPCALAB,Healthcare,Midcap
+JKCEMENT,Construction Materials,Midcap
+JSWENERGY,Power,Midcap
+JSWINFRA,Services,Midcap
+JSL,Metals & Mining,Midcap
+JUBLFOOD,Consumer Services,Midcap
+KPRMILL,Textiles,Midcap
+KEI,Capital Goods,Midcap
+KALYANKJIL,Consumer Durables,Midcap
+LTF,Financial Services,Midcap
+LTTS,Information Technology,Midcap
+LGEINDIA,Consumer Durables,Midcap
+LICHSGFIN,Financial Services,Midcap
+LAURUSLABS,Healthcare,Midcap
+LENSKART,Consumer Services,Midcap
+LICI,Financial Services,Midcap
+LINDEINDIA,Chemicals,Midcap
+LLOYDSME,Metals & Mining,Midcap
+LODHA,Realty,Midcap
+LUPIN,Healthcare,Midcap
+MRF,Automobile and Auto Components,Midcap
+M&MFIN,Financial Services,Midcap
+MANKIND,Healthcare,Midcap
+MARICO,Fast Moving Consumer Goods,Midcap
+MFSL,Financial Services,Midcap
+MEESHO,Consumer Services,Midcap
+MOTILALOFS,Financial Services,Midcap
+MPHASIS,Information Technology,Midcap
+MCX,Financial Services,Midcap
+NHPC,Power,Midcap
+NLCINDIA,Power,Midcap
+NMDC,Metals & Mining,Midcap
+NTPCGREEN,Power,Midcap
+NH,Healthcare,Midcap
+NATIONALUM,Metals & Mining,Midcap
+NAM-INDIA,Financial Services,Midcap
+OBEROIRLTY,Realty,Midcap
+OIL,Oil Gas & Consumable Fuels,Midcap
+PAYTM,Financial Services,Midcap
+OFSS,Information Technology,Midcap
+POLICYBZR,Financial Services,Midcap
+PIIND,Chemicals,Midcap
+PAGEIND,Textiles,Midcap
+PATANJALI,Fast Moving Consumer Goods,Midcap
+PERSISTENT,Information Technology,Midcap
+PETRONET,Oil Gas & Consumable Fuels,Midcap
+PHOENIXLTD,Realty,Midcap
+PIRAMALFIN,Financial Services,Midcap
+PREMIERENE,Capital Goods,Midcap
+PRESTIGE,Realty,Midcap
+RECLTD,Financial Services,Midcap
+RADICO,Fast Moving Consumer Goods,Midcap
+RVNL,Construction,Midcap
+SBICARD,Financial Services,Midcap
+SRF,Chemicals,Midcap
+SCHAEFFLER,Automobile and Auto Components,Midcap
+SHREECEM,Construction Materials,Midcap
+SAIL,Metals & Mining,Midcap
+SUNDARMFIN,Financial Services,Midcap
+SUPREMEIND,Capital Goods,Midcap
+SUZLON,Capital Goods,Midcap
+SWIGGY,Consumer Services,Midcap
+TATACOMM,Telecommunication,Midcap
+TATAINVEST,Financial Services,Midcap
+THERMAX,Capital Goods,Midcap
+TORNTPOWER,Power,Midcap
+TIINDIA,Automobile and Auto Components,Midcap
+UNOMINDA,Automobile and Auto Components,Midcap
+UPL,Chemicals,Midcap
+UBL,Fast Moving Consumer Goods,Midcap
+UNITDSPR,Fast Moving Consumer Goods,Midcap
+VMM,Consumer Services,Midcap
+VOLTAS,Consumer Durables,Midcap
+WAAREEENER,Capital Goods,Midcap
+YESBANK,Financial Services,Midcap
+AARTIIND,Chemicals,Smallcap
+ACUTAAS,Healthcare,Smallcap
+AEGISLOG,Oil Gas & Consumable Fuels,Smallcap
+AFFLE,Information Technology,Smallcap
+ARE&M,Automobile and Auto Components,Smallcap
+AMBER,Consumer Durables,Smallcap
+ANANDRATHI,Financial Services,Smallcap
+ANANTRAJ,Realty,Smallcap
+ANGELONE,Financial Services,Smallcap
+APOLLOTYRE,Automobile and Auto Components,Smallcap
+ATHERENERG,Automobile and Auto Components,Smallcap
+AVANTIFEED,Fast Moving Consumer Goods,Smallcap
+BEML,Capital Goods,Smallcap
+BANDHANBNK,Financial Services,Smallcap
+BELRISE,Automobile and Auto Components,Smallcap
+BHARATCOAL,Oil Gas & Consumable Fuels,Smallcap
+BRIGADE,Realty,Smallcap
+CESC,Power,Smallcap
+CGCL,Financial Services,Smallcap
+CEMPRO,Construction,Smallcap
+CDSL,Financial Services,Smallcap
+CMPDI,Services,Smallcap
+CHENNPETRO,Oil Gas & Consumable Fuels,Smallcap
+CHOLAHLDNG,Financial Services,Smallcap
+CUB,Financial Services,Smallcap
+COHANCE,Healthcare,Smallcap
+CAMS,Financial Services,Smallcap
+CREDITACC,Financial Services,Smallcap
+CROMPTON,Consumer Durables,Smallcap
+CUPID,Fast Moving Consumer Goods,Smallcap
+DATAPATTNS,Capital Goods,Smallcap
+DEEPAKFERT,Chemicals,Smallcap
+DELHIVERY,Services,Smallcap
+DEVYANI,Consumer Services,Smallcap
+LALPATHLAB,Healthcare,Smallcap
+EMMVEE,Capital Goods,Smallcap
+FSL,Services,Smallcap
+FORCEMOT,Automobile and Auto Components,Smallcap
+GALLANTT,Capital Goods,Smallcap
+GRSE,Capital Goods,Smallcap
+GLAND,Healthcare,Smallcap
+GPIL,Capital Goods,Smallcap
+GESHIP,Services,Smallcap
+GMDCLTD,Metals & Mining,Smallcap
+HBLENGINE,Capital Goods,Smallcap
+HFCL,Telecommunication,Smallcap
+HSCL,Chemicals,Smallcap
+IDBI,Financial Services,Smallcap
+IFCI,Financial Services,Smallcap
+IIFL,Financial Services,Smallcap
+ITI,Telecommunication,Smallcap
+IGL,Oil Gas & Consumable Fuels,Smallcap
+INOXWIND,Capital Goods,Smallcap
+IKS,Information Technology,Smallcap
+JBMA,Automobile and Auto Components,Smallcap
+JSWCEMENT,Construction Materials,Smallcap
+JYOTICNC,Capital Goods,Smallcap
+KPITTECH,Information Technology,Smallcap
+KARURVYSYA,Financial Services,Smallcap
+KAYNES,Capital Goods,Smallcap
+KEC,Construction,Smallcap
+KFINTECH,Financial Services,Smallcap
+KIRLOSENG,Capital Goods,Smallcap
+MTARTECH,Capital Goods,Smallcap
+MANAPPURAM,Financial Services,Smallcap
+MRPL,Oil Gas & Consumable Fuels,Smallcap
+NATCOPHARM,Healthcare,Smallcap
+NBCC,Construction,Smallcap
+NAVINFLUOR,Chemicals,Smallcap
+NETWEB,Information Technology,Smallcap
+NEULANDLAB,Healthcare,Smallcap
+NUVAMA,Financial Services,Smallcap
+OLAELEC,Automobile and Auto Components,Smallcap
+ONESOURCE,Healthcare,Smallcap
+PGEL,Consumer Durables,Smallcap
+PNBHOUSING,Financial Services,Smallcap
+PWL,Consumer Services,Smallcap
+PINELABS,Financial Services,Smallcap
+PPLPHARMA,Healthcare,Smallcap
+POONAWALLA,Financial Services,Smallcap
+RRKABEL,Capital Goods,Smallcap
+RBLBANK,Financial Services,Smallcap
+REDINGTON,Services,Smallcap
+SAGILITY,Information Technology,Smallcap
+SAILIFE,Healthcare,Smallcap
+SAMMAANCAP,Financial Services,Smallcap
+SONACOMS,Automobile and Auto Components,Smallcap
+STLTECH,Telecommunication,Smallcap
+SYNGENE,Healthcare,Smallcap
+SYRMA,Capital Goods,Smallcap
+TDPOWERSYS,Capital Goods,Smallcap
+TATACHEM,Chemicals,Smallcap
+TATAELXSI,Information Technology,Smallcap
+TATATECH,Information Technology,Smallcap
+TENNIND,Automobile and Auto Components,Smallcap
+TRITURBINE,Capital Goods,Smallcap
+URBANCO,Consumer Services,Smallcap
+VEDPOWER,Power,Smallcap
+WELCORP,Capital Goods,Smallcap
+WOCKPHARMA,Healthcare,Smallcap
